@@ -1,0 +1,30 @@
+from transformers import pipeline
+from PIL import Image
+
+print("===== AI IMAGE CAPTIONING =====")
+
+# Load pre-trained image captioning model
+captioner = pipeline(
+    "image-to-text",
+    model="Salesforce/blip-image-captioning-base"
+)
+
+# Enter image path
+image_path = input("Enter image path: ")
+
+try:
+    # Open image
+    image = Image.open(image_path).convert("RGB")
+
+    # Generate caption
+    result = captioner(image)
+
+    # Display caption
+    print("\nImage Caption:")
+    print(result[0]["generated_text"])
+
+except FileNotFoundError:
+    print("Error: Image file not found.")
+
+except Exception as e:
+    print("Error:", e)
