@@ -1,0 +1,40 @@
+import re
+
+def chatbot(user_input):
+    user_input = user_input.lower()
+
+    if re.search(r"\b(hi|hello|hey)\b", user_input):
+        return "Hello! How can I help you?"
+
+    elif "your name" in user_input:
+        return "I am a Rule-Based Chatbot."
+
+    elif "how are you" in user_input:
+        return "I am fine. Thank you!"
+
+    elif "python" in user_input:
+        return "Python is a popular programming language."
+
+    elif "ai" in user_input or "artificial intelligence" in user_input:
+        return "AI means Artificial Intelligence."
+
+    elif "help" in user_input:
+        return "Sure! Tell me what you need help with."
+
+    elif "bye" in user_input:
+        return "Goodbye! Have a nice day!"
+
+    else:
+        return "Sorry, I don't understand. Please try again."
+
+
+print("===== RULE-BASED CHATBOT =====")
+print("Type 'bye' to exit.")
+
+while True:
+    user = input("You: ")
+    response = chatbot(user)
+    print("Bot:", response)
+
+    if "bye" in user.lower():
+        break
